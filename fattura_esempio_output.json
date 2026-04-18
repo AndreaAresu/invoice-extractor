@@ -1,0 +1,46 @@
+{
+  "fornitore": "Edil Bianchi Costruzioni Srl",
+  "partita_iva": "IT09876543210",
+  "data_fattura": "2024-03-15",
+  "numero_fattura": "FT-2024-087",
+  "importo_netto": 15530.0,
+  "iva": 3416.6,
+  "totale": 18946.6,
+  "voci": [
+    {
+      "descrizione": "Calcestruzzo C25/30",
+      "quantita": 15.0,
+      "unita": "m³",
+      "prezzo_unitario": 480.0,
+      "totale_voce": 7200.0
+    },
+    {
+      "descrizione": "Carpenteria metallica",
+      "quantita": 8.0,
+      "unita": "q",
+      "prezzo_unitario": 320.0,
+      "totale_voce": 2560.0
+    },
+    {
+      "descrizione": "Posa in opera manodopera",
+      "quantita": 40.0,
+      "unita": "ore",
+      "prezzo_unitario": 55.0,
+      "totale_voce": 2200.0
+    },
+    {
+      "descrizione": "Materiale isolante XPS",
+      "quantita": 120.0,
+      "unita": "m²",
+      "prezzo_unitario": 18.5,
+      "totale_voce": 2220.0
+    },
+    {
+      "descrizione": "Nolo gru torre (giornaliero)",
+      "quantita": 3.0,
+      "unita": "gg",
+      "prezzo_unitario": 450.0,
+      "totale_voce": 1350.0
+    }
+  ]
+}

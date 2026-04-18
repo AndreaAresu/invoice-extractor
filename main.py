@@ -1,5 +1,6 @@
 import sys
 import json
+from pathlib import Path
 from pdf_reader import extract_text_from_pdf
 from extractor import extract_invoice_data
 
@@ -16,7 +17,11 @@ def main():
     print("Estrazione dati con Claude...")
     invoice = extract_invoice_data(text)
     
-    print("\nDati estratti:\n")
+    output_path = Path(pdf_path).stem + "_output.json"
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(invoice.model_dump(), f, indent=2, ensure_ascii=False)
+    
+    print(f"\nDati estratti e salvati in: {output_path}")
     print(json.dumps(invoice.model_dump(), indent=2, ensure_ascii=False))
 
 if __name__ == "__main__":
