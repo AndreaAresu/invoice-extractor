@@ -8,4 +8,5 @@ dependencies = [
     "anthropic>=0.96.0",
     "pydantic>=2.13.2",
     "pymupdf>=1.27.2.2",
+    "python-dotenv>=1.2.2",
 ]

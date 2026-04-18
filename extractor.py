@@ -1,39 +1,57 @@
 import anthropic
-import json
 from models import InvoiceModel
+from dotenv import load_dotenv
+
+load_dotenv()
 
 client = anthropic.Anthropic()
 
-SYSTEM_PROMPT = """Sei un esperto contabile italiano. 
-Estrai i dati strutturati dalla fattura fornita e restituisci SOLO un oggetto JSON valido, 
-senza testo aggiuntivo, senza markdown, senza backtick.
-I campi numerici devono essere numeri, non stringhe.
-Le date nel formato YYYY-MM-DD."""
+TOOLS = [
+    {
+        "name": "save_invoice",
+        "description": "Salva i dati estratti dalla fattura",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "fornitore": {"type": "string"},
+                "partita_iva": {"type": "string"},
+                "data_fattura": {"type": "string", "description": "formato YYYY-MM-DD"},
+                "numero_fattura": {"type": "string"},
+                "importo_netto": {"type": "number"},
+                "iva": {"type": "number"},
+                "totale": {"type": "number"},
+                "voci": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "descrizione": {"type": "string"},
+                            "quantita": {"type": "number"},
+                            "unita": {"type": "string"},
+                            "prezzo_unitario": {"type": "number"},
+                            "totale_voce": {"type": "number"}
+                        }
+                    }
+                }
+            },
+            "required": ["fornitore", "totale"]
+        }
+    }
+]
 
 def extract_invoice_data(text: str) -> InvoiceModel:
     message = client.messages.create(
         model="claude-opus-4-5",
         max_tokens=1024,
+        tools=TOOLS,
+        tool_choice={"type": "any"},
         messages=[
             {
                 "role": "user",
-                "content": f"""Estrai i dati da questa fattura e restituisci un JSON con questi campi:
-- fornitore (string)
-- partita_iva (string)
-- data_fattura (string, formato YYYY-MM-DD)
-- numero_fattura (string)
-- importo_netto (float)
-- iva (float)
-- totale (float)
-- voci (lista di oggetti con: descrizione, quantita, unita, prezzo_unitario, totale_voce)
-
-Testo della fattura:
-{text}"""
+                "content": f"Estrai i dati da questa fattura:\n\n{text}"
             }
         ],
-        system=SYSTEM_PROMPT,
     )
-    
-    raw = message.content[0].text
-    data = json.loads(raw)
-    return InvoiceModel(**data)
+
+    tool_use = next(b for b in message.content if b.type == "tool_use")
+    return InvoiceModel(**tool_use.input)
