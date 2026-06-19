@@ -2,7 +2,7 @@
 
 A Python tool that extracts structured data from Italian construction invoices using Claude AI.
 
-Built as a proof of concept inspired by [Pillar](https://www.pillar.so) — a fintech startup digitizing financial operations for construction companies.
+built as a proof of concept for extracting data from construction invoices.
 
 ---
 
@@ -57,7 +57,7 @@ invoice-extractor/
 
 ## Setup
 
-**Requirements:** Python 3.11+, [uv](https://github.com/astral-sh/uv)
+**Requirements:** Python 3.13+, [uv](https://github.com/astral-sh/uv)
 
 ```bash
 git clone https://github.com/AndreaAresu/invoice-extractor
